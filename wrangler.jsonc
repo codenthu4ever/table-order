@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saffron-table",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Pages like /kitchen and /admin are served by the React app (free, no Worker request).
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "saffron-table-db"
+      // No database_id: Cloudflare creates the database on the first deploy.
+    }
+  ],
+  "observability": { "enabled": true }
+}
