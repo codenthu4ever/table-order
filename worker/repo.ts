@@ -147,7 +147,7 @@ export async function getTableOrders(db: D1Database, table: number): Promise<Ord
 /** Orders the kitchen still has to finish, oldest first. */
 export async function getKitchenOrders(db: D1Database): Promise<Order[]> {
   const { results } = await db
-    .prepare(`SELECT * FROM orders WHERE status != 'served' ORDER BY created_at, id`)
+    .prepare(`SELECT * FROM orders WHERE status IN ('received', 'preparing', 'ready') ORDER BY created_at, id`)
     .all<OrderRow>();
   return withItems(db, results);
 }

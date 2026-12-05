@@ -8,14 +8,7 @@ import { usePoll } from "../usePoll";
 import { CartSheet, type Cart } from "./Cart";
 import { MenuView } from "./MenuView";
 import { OrdersView } from "./OrdersView";
-
-/** Reads ?table=5 from the link. Returns null unless it is a valid table number. */
-export function tableFromUrl(search: string): number | null {
-  const raw = new URLSearchParams(search).get("table");
-  if (!raw || !/^\d{1,3}$/.test(raw.trim())) return null;
-  const n = Number(raw);
-  return n >= 1 && n <= restaurant.tables ? n : null;
-}
+import { tableFromUrl } from "./table";
 
 export default function GuestApp() {
   const table = tableFromUrl(window.location.search);

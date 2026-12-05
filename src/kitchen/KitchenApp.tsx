@@ -5,6 +5,7 @@ import { Footer, Toast, VegDot } from "../components/common";
 import { PinGate, staffApi } from "../components/PinGate";
 import { minutesSince } from "../format";
 import { usePoll } from "../usePoll";
+import { ageLevel } from "./age";
 import { chime, soundReady, unlockSound } from "./sound";
 
 export default function KitchenApp() {
@@ -21,13 +22,6 @@ const NEXT_ACTION: Record<OrderStatus, string | null> = {
   ready: "Mark served",
   served: null,
 };
-
-/** Card colour by age: amber after 10 minutes, red after 20. */
-export function ageLevel(minutes: number): "fresh" | "amber" | "red" {
-  if (minutes >= restaurant.redAfterMinutes) return "red";
-  if (minutes >= restaurant.amberAfterMinutes) return "amber";
-  return "fresh";
-}
 
 function KitchenBoardScreen({ pin, logout }: { pin: string; logout: () => void }) {
   const poll = usePoll(() => staffApi<KitchenBoard>(pin, logout, "/api/kitchen/board"), restaurant.pollMs);
