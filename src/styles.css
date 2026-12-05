@@ -231,4 +231,56 @@ input { font: inherit; color: inherit; }
 .staff-main { padding: 1.25rem 1.5rem; }
 .pin-form { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
 .pin-form input { text-align: center; font-size: 1.6rem; letter-spacing: 0.4em; padding: 0.6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
-.error-text { color: var(--nonveg); font-weight: 600; margin: 0; }
+.error-text, .notice-card .error-text { color: var(--nonveg); font-weight: 600; margin: 0; }
+
+/* ---------- Kitchen ---------- */
+.kitchen { background: #f6efe4; }
+.kitchen-count { font-weight: 600; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 0.3rem 0.8rem; }
+.btn-sound { background: #fbbf24; color: var(--ink); border: 0; border-radius: 999px; padding: 0.45rem 0.9rem; font-weight: 700; }
+.staff-offline { margin: 1rem 1.5rem 0; }
+.request-strip {
+  display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding: 0.9rem 1.5rem; min-height: 64px;
+  background: #fff8ec; border-bottom: 1px solid var(--line);
+}
+.request-chip {
+  display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border-radius: 14px; padding: 0.5rem 0.6rem 0.5rem 0.8rem;
+  border: 2px solid #fcd34d; box-shadow: var(--shadow); font-size: 1.05rem; animation: pulse-border 1.6s ease-in-out infinite;
+}
+.request-chip.bill { border-color: #93c5fd; }
+@keyframes pulse-border { 50% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.25); } }
+.request-icon { font-size: 1.5rem; }
+.btn-done { border: 0; background: var(--veg); color: #fff; font-weight: 700; border-radius: 10px; padding: 0.5rem 1rem; }
+.btn-done:hover { background: #166534; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; padding: 1.25rem 1.5rem; align-items: start; }
+.board-empty { grid-column: 1 / -1; font-size: 1.15rem; }
+.big-emoji { font-size: 3.5rem; }
+.ticket {
+  background: var(--surface); border-radius: 18px; padding: 1rem 1.1rem 1.1rem; box-shadow: var(--shadow);
+  border: 3px solid transparent; border-top-width: 10px; border-top-color: #86efac; display: flex; flex-direction: column;
+}
+.ticket.age-amber { border-top-color: var(--amber); background: #fffbeb; }
+.ticket.age-red { border-top-color: var(--red); background: #fef2f2; }
+.ticket.age-red .ticket-age { color: var(--red); }
+.ticket.age-amber .ticket-age { color: #b45309; }
+.ticket.new { border-color: var(--saffron); animation: new-glow 1s ease-in-out 5; }
+@keyframes new-glow { 50% { box-shadow: 0 0 0 8px rgba(217, 119, 6, 0.35); } }
+.new-banner { background: var(--saffron); color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; border-radius: 8px; padding: 0.2rem; margin: 0.6rem 0 0; font-size: 0.85rem; }
+.ticket-head { display: flex; gap: 1rem; align-items: center; }
+.ticket-table { background: var(--ink); color: #fff; border-radius: 14px; text-align: center; padding: 0.35rem 0.9rem; line-height: 1; }
+.ticket-table span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; margin-bottom: 0.15rem; }
+.ticket-table strong { font-size: 2.2rem; }
+.ticket-meta { display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; font-size: 0.9rem; }
+.ticket-age { font-weight: 700; font-size: 1.05rem; }
+.ticket-lines { list-style: none; margin: 0.9rem 0; padding: 0; flex: 1; }
+.ticket-lines li { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--line); font-size: 1.2rem; }
+.ticket-lines li:last-child { border-bottom: 0; }
+.ticket-lines .vegdot { margin-top: 0.3rem; }
+.ticket-qty { font-weight: 800; min-width: 2.2rem; }
+.ticket-name { flex: 1; font-weight: 600; }
+.ticket-note { display: block; font-weight: 700; color: var(--nonveg); font-size: 0.98rem; margin-top: 0.15rem; }
+.btn-advance { border: 0; border-radius: 14px; padding: 0.95rem; font-size: 1.15rem; font-weight: 800; color: #fff; background: var(--saffron); }
+.btn-advance.from-preparing { background: var(--veg); }
+.btn-advance.from-ready { background: #1d4ed8; }
+.btn-advance:hover:not(:disabled) { filter: brightness(0.92); }
+.btn-advance:disabled { opacity: 0.6; }

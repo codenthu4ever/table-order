@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 export function VegDot({ veg }: { veg: boolean }) {
   return (
@@ -36,6 +36,10 @@ export function Notice({ title, children }: { title: string; children?: ReactNod
 }
 
 export function Toast({ message, kind = "info", onClose }: { message: string; kind?: "info" | "error"; onClose: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(onClose, 4500);
+    return () => clearTimeout(t);
+  }, [message, onClose]);
   return (
     <div className={`toast ${kind}`} role={kind === "error" ? "alert" : "status"} onClick={onClose}>
       {message}

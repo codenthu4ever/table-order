@@ -45,13 +45,9 @@ function GuestScreen({ table }: { table: number }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; kind?: "info" | "error" } | null>(null);
   const [sending, setSending] = useState(false);
+  const closeToast = useCallback(() => setToast(null), []);
 
   useEffect(() => localStorage.setItem(`cart-${table}`, JSON.stringify(cart)), [cart, table]);
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 4000);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   // The menu changes rarely (sold out, prices), so check it every 30 seconds.
   const menuPoll = usePoll(() => api<MenuItem[]>("/api/menu"), 30000);
@@ -193,7 +189,7 @@ function GuestScreen({ table }: { table: number }) {
         />
       )}
 
-      {toast && <Toast message={toast.message} kind={toast.kind} onClose={() => setToast(null)} />}
+      {toast && <Toast message={toast.message} kind={toast.kind} onClose={closeToast} />}
     </div>
   );
 }
